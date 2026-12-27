@@ -25,7 +25,7 @@ AI-Powered Motor Insurance Claim Investigation System
 ### Clone Project
 
 ```bash
-git clone <repository>
+git clone https://github.com/bharathgurujala/claimsense.git
 cd claimsense
 ```
 
