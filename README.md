@@ -180,3 +180,21 @@ and place inside:
 ```text
 screenshots/
 ```
+
+
+---
+## Project Structure
+
+```text
+claimsense/
+├── app/              # FastAPI app, agent, classifier, RAG, chatbot, validator
+├── data/             # claims.json sample claims repository
+├── policy_docs/      # Policy knowledge base used by RAG
+├── tests/            # Pytest suite
+├── ui/               # Dashboard frontend
+└── DEMO_WALKTHROUGH.md
+```
+
+## Simulation Mode
+
+`MODEL_PROVIDER=simulation` is the default, so the app and tests run locally without any API key. Set a real provider and key in your local `.env` only when you want live model calls — never commit `.env`.
