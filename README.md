@@ -198,3 +198,12 @@ claimsense/
 ## Simulation Mode
 
 `MODEL_PROVIDER=simulation` is the default, so the app and tests run locally without any API key. Set a real provider and key in your local `.env` only when you want live model calls — never commit `.env`.
+
+## Running Tests
+
+The pytest suite in `tests/` covers claim classification, missing-document detection, response validation and the investigation agent. It runs in simulation mode, so no API key is needed:
+
+```bash
+pip install -r requirements.txt
+python -m pytest tests -q
+```
