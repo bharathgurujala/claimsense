@@ -97,14 +97,6 @@ http://127.0.0.1:8000
 
 ---
 
-## Run Tests
-
-```bash
-pytest
-```
-
----
-
 ## API Endpoints
 
 ### Health
