@@ -160,14 +160,14 @@ Human approval is always required.
 
 ## Screenshots
 
-Capture:
+Screenshots are not yet included in this repository; the captures below are planned. For a guided tour in the meantime, see [DEMO_WALKTHROUGH.md](DEMO_WALKTHROUGH.md). Planned captures:
 
 - Dashboard
 - Investigation
 - Chatbot
 - Approval workflow
 
-and place inside:
+When captured, place them inside:
 
 ```text
 screenshots/
