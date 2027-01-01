@@ -18,9 +18,8 @@ class PolicyRAG:
 
         self.documents = []
 
-        files = POLICY_PATH.glob(
-            "*.md"
-        )
+        # Sorted so document order (and tie-breaking) is stable.
+        files = sorted(POLICY_PATH.glob("*.md"))
 
         for file in files:
 
@@ -58,6 +57,11 @@ class PolicyRAG:
                     "content"
                 ].lower():
                     score += 1
+
+            # Skip documents with no matching terms so get_context
+            # never feeds irrelevant policy text to the model.
+            if score == 0:
+                continue
 
             results.append(
                 {
