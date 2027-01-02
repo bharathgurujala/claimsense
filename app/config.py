@@ -1,7 +1,10 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings
 from dotenv import load_dotenv
 
+
 load_dotenv()
+
 
 
 class Settings(BaseSettings):
@@ -11,10 +14,12 @@ class Settings(BaseSettings):
     MODEL_PROVIDER: str = "simulation"
     MODEL_NAME: str = "gpt-4o-mini"
 
-    TEMPERATURE: float = 0.2
-    MAX_TOKENS: int = 2000
-    TIMEOUT: int = 30
-    MAX_RETRIES: int = 3
+    # Reject nonsensical values from the environment at start-up rather
+    # than failing later inside an LLM call.
+    TEMPERATURE: float = Field(default=0.2, ge=0.0, le=2.0)
+    MAX_TOKENS: int = Field(default=2000, gt=0)
+    TIMEOUT: int = Field(default=30, gt=0)
+    MAX_RETRIES: int = Field(default=3, ge=0)
 
     VECTOR_BACKEND: str = "chroma"
 
